@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+@source './';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-paper: #fbfbfa;
+  --color-ink: #0b0b0c;
+  --color-ink-2: #3f3f46;
+  --color-ink-3: #71717a;
+  --color-line: rgb(11 11 12 / 0.08);
+  --color-line-2: rgb(11 11 12 / 0.14);
+
+  --color-go: #12b76a;
+  --color-go-soft: #e7f8ef;
+  --color-wait: #f5a524;
+  --color-wait-ink: #9a6400;
+  --color-wait-soft: #fdf4e2;
+  --color-stop: #f04438;
+  --color-stop-soft: #fdecea;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: #0b0b0c;
+    color: #fff;
+  }
+}
+
+@utility display {
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+@utility headline {
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1160px;
+  padding-inline: 20px;
+  @media (width >= 640px) {
+    padding-inline: 32px;
+  }
+}
+
+/* The wallpaper that the clear glass bends: plain gradients only, which the glass can see. */
+@utility wallpaper {
+  background:
+    radial-gradient(60% 70% at 12% 18%, #19d38a 0%, rgb(25 211 138 / 0) 60%),
+    radial-gradient(55% 65% at 52% 0%, #ffc53d 0%, rgb(255 197 61 / 0) 60%),
+    radial-gradient(60% 80% at 92% 30%, #ff5a4e 0%, rgb(255 90 78 / 0) 62%),
+    radial-gradient(80% 90% at 70% 110%, #5b5bf6 0%, rgb(91 91 246 / 0) 65%),
+    radial-gradient(70% 80% at 0% 100%, #0ea5e9 0%, rgb(14 165 233 / 0) 60%),
+    linear-gradient(160deg, #1b1748 0%, #0d0b24 100%);
+}
+@utility wallpaper-soft {
+  background:
+    radial-gradient(50% 120% at 10% 0%, rgb(25 211 138 / 0.35) 0%, rgb(25 211 138 / 0) 70%),
+    radial-gradient(45% 120% at 50% -20%, rgb(255 197 61 / 0.4) 0%, rgb(255 197 61 / 0) 70%),
+    radial-gradient(50% 120% at 92% 0%, rgb(255 90 78 / 0.32) 0%, rgb(255 90 78 / 0) 70%),
+    #fbfbfa;
+}
+
+.prose-legal h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.prose-legal .updated {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.prose-legal h2 {
+  margin-top: 40px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.prose-legal p,
+.prose-legal li {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-ink-2);
+}
+.prose-legal ul {
+  margin-top: 6px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.prose-legal li {
+  margin-top: 4px;
+}
+.prose-legal a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-2);
+  text-underline-offset: 3px;
+}
+.prose-legal a:hover {
+  text-decoration-color: currentColor;
+}
