@@ -3,6 +3,7 @@ import { GlassButton } from '@/components/liquid-glass'
 
 export const REPO = 'https://github.com/NivNisanov/reviewlane'
 export const EMAIL = 'nlniv18@gmail.com'
+export const WAITLIST = `mailto:${EMAIL}?subject=${encodeURIComponent('ReviewLane waitlist')}&body=${encodeURIComponent('Please add me to the ReviewLane waitlist.\n\nCompany:\nTeam size:\n')}`
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
@@ -85,7 +86,7 @@ export function Nav({ current }: { current?: 'home' | 'pricing' }) {
             Pricing
           </a>
           <GlassButton asChild material="tinted" size="sm" className="bg-ink text-white">
-            <a href="pricing.html#team">Start free trial</a>
+            <a href={WAITLIST}>Join waitlist</a>
           </GlassButton>
         </div>
       </div>
@@ -120,7 +121,7 @@ export function Footer() {
         {col('Product', [
           ['How it works', 'index.html#product'],
           ['Pricing', 'pricing.html'],
-          ['Start free trial', 'pricing.html#team'],
+          ['Join the waitlist', WAITLIST],
         ])}
         {col('Source', [
           ['GitHub', REPO],
@@ -129,14 +130,13 @@ export function Footer() {
         ])}
         {col('Company', [
           ['Terms', 'terms.html'],
-          ['Refunds', 'refund.html'],
           ['Privacy', 'privacy.html'],
           ['Contact', `mailto:${EMAIL}`],
         ])}
       </div>
       <div className="wrap flex flex-col gap-2 border-t border-line py-6 text-[12px] text-ink-3 sm:flex-row sm:justify-between">
         <p>© 2026 Niv Nisanov, trading as ReviewLane.</p>
-        <p>Orders are processed by our reseller Paddle.com, the Merchant of Record.</p>
+        <p>The hosted app is coming soon. Nothing is for sale yet.</p>
       </div>
     </footer>
   )

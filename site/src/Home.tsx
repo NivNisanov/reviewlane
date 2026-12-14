@@ -161,12 +161,12 @@ function Hero() {
           spends its review time where things can break.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <PrimaryButton href="pricing.html#team">Start a 14-day trial</PrimaryButton>
+          <PrimaryButton href="pricing.html#team">Join the waitlist</PrimaryButton>
           <SecondaryButton href={REPO} icon={<GitHubMark />}>
             Run it yourself, free
           </SecondaryButton>
         </div>
-        <p className="mt-5 text-[13px] text-ink-3">GitHub App · no card for the trial · never approves or merges</p>
+        <p className="mt-5 text-[13px] text-ink-3">Hosted GitHub App coming soon · never approves or merges</p>
       </div>
       <div className="mt-14 sm:mt-20">
         <HeroStage />
@@ -438,8 +438,8 @@ function OpenSource() {
 
 function PricingTeaser() {
   const plans = [
-    { name: 'Free', price: '$0', note: 'Self-run, and hosted on public repositories', href: REPO, cta: 'Get it on GitHub' },
-    { name: 'Team', price: '$15', note: 'Per seat a month for private repositories. $12 billed yearly.', href: 'pricing.html#team', cta: 'Start 14-day trial', main: true },
+    { name: 'Free', price: '$0', note: 'Run it in your own CI today. Hosted on public repositories soon.', href: REPO, cta: 'Get it on GitHub' },
+    { name: 'Team', price: '$15', note: 'Planned price per seat a month for private repositories. Coming soon.', href: 'pricing.html#team', cta: 'Join the waitlist', main: true },
     { name: 'Enterprise', price: 'Custom', note: 'Security review, invoices, help running it on your servers', href: 'mailto:nlniv18@gmail.com', cta: 'Contact us' },
   ]
   return (
@@ -478,14 +478,14 @@ function Closing() {
     <section className="wrap pb-24 pt-28 sm:pb-32 sm:pt-40">
       <div className="wallpaper relative isolate overflow-hidden rounded-[28px] px-6 py-20 text-center text-white sm:rounded-[36px] sm:py-28">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#0d0b24]/30" />
-        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-white/60">14-day trial · no card</p>
+        <p className="font-mono text-[12px] uppercase tracking-[0.06em] text-white/60">Hosted app · coming soon</p>
         <h2 className="headline mx-auto mt-5 max-w-[16ch] text-[38px] sm:text-[60px]">Try it on your next pull request.</h2>
         <p className="mx-auto mt-5 max-w-[46ch] text-[16px] leading-[1.6] text-white/75 sm:text-[18px]">
-          Install the GitHub App on the repositories you choose. No card needed, and it never touches the merge button.
+          Run the engine in your own CI today, or join the waitlist for the hosted GitHub App. It never touches the merge button.
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <GlassButton asChild material="tinted" size="lg" icon={<Arrow />} className="bg-white text-ink">
-            <a href="pricing.html#team">Start free trial</a>
+            <a href="pricing.html#team">Join the waitlist</a>
           </GlassButton>
           <a href={REPO} className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[15px] font-medium text-white/85 ring-1 ring-white/25 transition hover:bg-white/10 hover:text-white">
             <GitHubMark /> View on GitHub

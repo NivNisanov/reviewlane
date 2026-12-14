@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { GlassTabs } from '@/components/liquid-glass'
-import { Arrow, Check, EMAIL, Footer, GitHubMark, Nav, PrimaryButton, REPO, SecondaryButton } from './ui'
+import { Arrow, Check, EMAIL, Footer, GitHubMark, Nav, PrimaryButton, REPO, SecondaryButton, WAITLIST } from './ui'
 
 type Billing = 'monthly' | 'yearly'
 
-const free = ['GitHub Action and CLI', 'Hosted app on public repositories', 'Lanes, behavior diff and split suggestions', 'Community support on GitHub']
-const team = ['Hosted app on private repositories', 'Everything in Free', '14-day trial, no card needed', 'Email support']
+const free = ['GitHub Action and CLI', 'Hosted app on public repositories, coming soon', 'Lanes, behavior diff and split suggestions', 'Community support on GitHub']
+const team = ['Hosted app on private repositories', 'Everything in Free', 'Email support', 'Nothing to pay today']
 const enterprise = ['Everything in Team', 'Volume pricing and invoices', 'Security review', 'Help running it on your own servers']
 
 function List({ items, dark }: { items: string[]; dark?: boolean }) {
@@ -23,8 +23,8 @@ function List({ items, dark }: { items: string[]; dark?: boolean }) {
 
 const faq: [string, string][] = [
   ['What is a seat?', 'A person, not a bot, who had a pull request checked in one of your private repositories in the last 30 days. We count once a day and prorate changes on your next bill.'],
-  ['Taxes and payment', 'Prices are in US dollars. Sales tax or VAT is added at checkout where it applies. Paddle.com processes payments as our Merchant of Record.'],
-  ['Can I cancel?', 'Any time. Your plan runs to the end of the period you paid for, and you can ask for a full refund within 30 days of any payment.'],
+  ['Can I buy it now?', "Not yet. The hosted Team plan isn't on sale, and the prices here are what we plan to charge. Join the waitlist and we'll email you when it opens."],
+  ['Can I use ReviewLane today?', 'Yes. The engine is free on GitHub, and you can run it in your own CI as a GitHub Action or from the command line.'],
 ]
 
 export default function Pricing() {
@@ -40,7 +40,7 @@ export default function Pricing() {
             <p className="eyebrow">Pricing</p>
             <h1 className="display mx-auto mt-5 max-w-[14ch] text-[44px] sm:text-[72px]">Free to run. Simple to host.</h1>
             <p className="mx-auto mt-6 max-w-[56ch] text-[17px] leading-[1.6] text-ink-2">
-              Run ReviewLane yourself at no cost. Pay per active developer when you want us to host it on private repositories.
+              Run ReviewLane yourself at no cost. A hosted app for private repositories is coming soon.
             </p>
             <div className="mt-10 flex justify-center">
               <GlassTabs
@@ -77,21 +77,21 @@ export default function Pricing() {
             <div id="team" className="relative flex scroll-mt-24 flex-col rounded-2xl bg-ink p-7 text-white ring-1 ring-ink sm:p-8">
               <div className="flex items-center justify-between">
                 <p className="text-[15px] font-semibold">Team</p>
-                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[12px] text-white/80">14-day trial, no card</span>
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[12px] text-white/80">Coming soon</span>
               </div>
               <p className="mt-1 text-[14px] text-white/60">Teams on private repositories who want it hosted, with no setup.</p>
               <p className="mt-7 flex items-baseline gap-1.5">
                 <span className="text-[48px] font-semibold leading-none tracking-[-0.045em] tabular-nums">${price}</span>
                 <span className="text-[14px] text-white/60">per seat / month</span>
               </p>
-              <p className="mt-2 text-[13px] text-white/50">{billing === 'yearly' ? 'Billed yearly, $144 per seat' : 'Billed monthly. $12 a month when billed yearly'}</p>
+              <p className="mt-2 text-[13px] text-white/50">{billing === 'yearly' ? 'Planned price, billed yearly at $144 per seat' : 'Planned price. $12 a month when billed yearly'}</p>
               <List items={team} dark />
               <div className="mt-auto pt-9">
                 <a
-                  href={`mailto:${EMAIL}?subject=ReviewLane%20trial`}
+                  href={WAITLIST}
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-medium text-ink transition-opacity hover:opacity-90"
                 >
-                  Start free trial <Arrow />
+                  Join the waitlist <Arrow />
                 </a>
               </div>
             </div>
