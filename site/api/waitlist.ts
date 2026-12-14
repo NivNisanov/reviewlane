@@ -67,9 +67,17 @@ async function entries(): Promise<Entry[]> {
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 // Owner view: /api/waitlist?key=... shows the count and the list.
+// Add &remove=<email> to take someone off the list.
 export async function GET(req: Request) {
   if (!isAdmin(req)) return json(404, { error: 'not_found' })
   if (!ready()) return json(503, { error: 'not_ready' })
+  const url = new URL(req.url)
+  const remove = (url.searchParams.get('remove') || '').trim().toLowerCase()
+  if (remove) {
+    await del(`waitlist/${idFor(remove)}.json`)
+    url.searchParams.delete('remove')
+    return new Response(null, { status: 303, headers: { location: url.pathname + url.search, 'cache-control': 'no-store' } })
+  }
   const all = await entries()
   if (new URL(req.url).searchParams.get('format') === 'json') return json(200, { count: all.length, entries: all })
   const rows = all
