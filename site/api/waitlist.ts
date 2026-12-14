@@ -21,7 +21,7 @@ function isAdmin(req: Request) {
   return timingSafeEqual(Buffer.from(got), Buffer.from(want))
 }
 
-const ready = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN)
+const ready = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)
 
 export async function POST(req: Request) {
   if (!ready()) return json(503, { error: 'not_ready' })
