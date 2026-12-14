@@ -3,7 +3,7 @@ import { GlassButton } from '@/components/liquid-glass'
 
 export const REPO = 'https://github.com/NivNisanov/reviewlane'
 export const EMAIL = 'nlniv18@gmail.com'
-export const WAITLIST = `mailto:${EMAIL}?subject=${encodeURIComponent('ReviewLane waitlist')}&body=${encodeURIComponent('Please add me to the ReviewLane waitlist.\n\nCompany:\nTeam size:\n')}`
+export const WAITLIST = 'pricing.html#waitlist'
 
 export function Logo({ className = '' }: { className?: string }) {
   return (

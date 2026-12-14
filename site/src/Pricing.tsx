@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import Waitlist from './Waitlist'
 import { GlassTabs } from '@/components/liquid-glass'
-import { Arrow, Check, EMAIL, Footer, GitHubMark, Nav, PrimaryButton, REPO, SecondaryButton, WAITLIST } from './ui'
+import { Arrow, Check, EMAIL, Footer, GitHubMark, Nav, PrimaryButton, REPO, SecondaryButton } from './ui'
 
 type Billing = 'monthly' | 'yearly'
 
@@ -88,7 +89,7 @@ export default function Pricing() {
               <List items={team} dark />
               <div className="mt-auto pt-9">
                 <a
-                  href={WAITLIST}
+                  href="#waitlist"
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[14px] font-medium text-ink transition-opacity hover:opacity-90"
                 >
                   Join the waitlist <Arrow />
@@ -106,6 +107,19 @@ export default function Pricing() {
                   Contact us
                 </SecondaryButton>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="waitlist" className="wrap scroll-mt-24 pt-20 sm:pt-28">
+          <div className="mx-auto max-w-[880px]">
+            <p className="eyebrow text-center">Waitlist</p>
+            <h2 className="headline mt-4 text-center text-[32px] sm:text-[44px]">Get the hosted app first.</h2>
+            <p className="mx-auto mt-4 max-w-[52ch] text-center text-[16px] leading-[1.6] text-ink-3">
+              Leave your email and we’ll tell you when the Team plan opens. Nothing to pay, and no other emails.
+            </p>
+            <div className="mt-10">
+              <Waitlist />
             </div>
           </div>
         </section>

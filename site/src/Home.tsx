@@ -161,7 +161,7 @@ function Hero() {
           spends its review time where things can break.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <PrimaryButton href="pricing.html#team">Join the waitlist</PrimaryButton>
+          <PrimaryButton href="pricing.html#waitlist">Join the waitlist</PrimaryButton>
           <SecondaryButton href={REPO} icon={<GitHubMark />}>
             Run it yourself, free
           </SecondaryButton>
@@ -439,7 +439,7 @@ function OpenSource() {
 function PricingTeaser() {
   const plans = [
     { name: 'Free', price: '$0', note: 'Run it in your own CI today. Hosted on public repositories soon.', href: REPO, cta: 'Get it on GitHub' },
-    { name: 'Team', price: '$15', note: 'Planned price per seat a month for private repositories. Coming soon.', href: 'pricing.html#team', cta: 'Join the waitlist', main: true },
+    { name: 'Team', price: '$15', note: 'Planned price per seat a month for private repositories. Coming soon.', href: 'pricing.html#waitlist', cta: 'Join the waitlist', main: true },
     { name: 'Enterprise', price: 'Custom', note: 'Security review, invoices, help running it on your servers', href: 'mailto:nlniv18@gmail.com', cta: 'Contact us' },
   ]
   return (
@@ -485,7 +485,7 @@ function Closing() {
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <GlassButton asChild material="tinted" size="lg" icon={<Arrow />} className="bg-white text-ink">
-            <a href="pricing.html#team">Join the waitlist</a>
+            <a href="pricing.html#waitlist">Join the waitlist</a>
           </GlassButton>
           <a href={REPO} className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[15px] font-medium text-white/85 ring-1 ring-white/25 transition hover:bg-white/10 hover:text-white">
             <GitHubMark /> View on GitHub
