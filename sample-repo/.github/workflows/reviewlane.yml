@@ -1,0 +1,28 @@
+name: ReviewLane evidence
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        # PR code runs in this job, so keep the git credentials out of the workspace
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      # Builds base and head, runs tests, replays recorded traffic, screenshots pages,
+      # maps the blast radius, scores risk, posts the verdict as a check run.
+      - uses: NivNisanov/reviewlane@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewlane-evidence
+          path: .reviewlane-out/

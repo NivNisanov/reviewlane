@@ -1,0 +1,1178 @@
+{
+ "schema": "reviewlane/evidence@1",
+ "pr": {
+  "number": 101,
+  "title": "Extract product lookup in pricing and add cart tests",
+  "author": "maya.r <maya@summit.test>",
+  "authorType": "agent",
+  "body": "Pure refactor: pricing.ts looks products up through one helper and cartTotal uses reduce. Adds tests for lineTotal and unknown products. No behavior change intended."
+ },
+ "createdAt": "2026-12-13T16:00:32.747Z",
+ "runSeconds": 3.9,
+ "files": [
+  {
+   "path": "api/src/pricing.ts",
+   "added": 8,
+   "deleted": 7,
+   "newRanges": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     17,
+     17
+    ]
+   ],
+   "oldRanges": [
+    [
+     1,
+     1
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "status": "modified"
+  },
+  {
+   "path": "api/test/cart.test.ts",
+   "added": 17,
+   "deleted": 0,
+   "newRanges": [
+    [
+     1,
+     17
+    ]
+   ],
+   "oldRanges": [],
+   "status": "added"
+  }
+ ],
+ "lines": 32,
+ "intent": "Pure refactor: pricing.ts looks products up through one helper and cartTotal uses reduce.",
+ "claim": "confirmed",
+ "risk": {
+  "lane": "green",
+  "probability": 0.4322869662519969,
+  "reasons": [
+   {
+    "kind": "model",
+    "effect": "lower",
+    "text": "History model: riskier than 51% of past PRs (score 0.43; green up to 0.48, red from 0.68)"
+   },
+   {
+    "kind": "model",
+    "effect": "raise",
+    "text": "raises risk: tests changed"
+   },
+   {
+    "kind": "model",
+    "effect": "lower",
+    "text": "lowers risk: files with a clean history"
+   },
+   {
+    "kind": "model",
+    "effect": "lower",
+    "text": "lowers risk: tests come with the code"
+   },
+   {
+    "kind": "evidence",
+    "effect": "lower",
+    "text": "No behavior change across 22 replayed requests and 2 pages; 5 tests passed"
+   },
+   {
+    "kind": "evidence",
+    "effect": "lower",
+    "text": "The PR says it changes no behavior, and the replay agrees"
+   }
+  ],
+  "model": {
+   "trainedOn": "calcom/cal.com",
+   "examples": 2941
+  }
+ },
+ "tests": {
+  "base": {
+   "passed": 2,
+   "failed": 0,
+   "names": [
+    {
+     "name": "cart total adds every line",
+     "ok": true
+    },
+    {
+     "name": "free shipping from $50",
+     "ok": true
+    }
+   ]
+  },
+  "head": {
+   "passed": 5,
+   "failed": 0,
+   "names": [
+    {
+     "name": "line total is price times quantity",
+     "ok": true
+    },
+    {
+     "name": "unknown products cost nothing and do not throw",
+     "ok": true
+    },
+    {
+     "name": "empty cart totals zero",
+     "ok": true
+    },
+    {
+     "name": "cart total adds every line",
+     "ok": true
+    },
+    {
+     "name": "free shipping from $50",
+     "ok": true
+    }
+   ]
+  }
+ },
+ "api": {
+  "total": 22,
+  "changed": 0,
+  "results": [
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/1"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": 1,
+     "name": "Trail running shoes",
+     "price": "$130.0",
+     "requestId": "<id>",
+     "stock": 14
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": 1,
+     "name": "Trail running shoes",
+     "price": "$130.0",
+     "requestId": "<id>",
+     "stock": 14
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/2"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": 2,
+     "name": "Merino wool socks",
+     "price": "$18.5",
+     "requestId": "<id>",
+     "stock": 120
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": 2,
+     "name": "Merino wool socks",
+     "price": "$18.5",
+     "requestId": "<id>",
+     "stock": 120
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/3"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": 3,
+     "name": "Waterproof jacket",
+     "price": "$219.0",
+     "requestId": "<id>",
+     "stock": 6
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": 3,
+     "name": "Waterproof jacket",
+     "price": "$219.0",
+     "requestId": "<id>",
+     "stock": 6
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/4"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": 4,
+     "name": "Insulated bottle",
+     "price": "$33.3",
+     "requestId": "<id>",
+     "stock": 48
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": 4,
+     "name": "Insulated bottle",
+     "price": "$33.3",
+     "requestId": "<id>",
+     "stock": 48
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/5"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": 5,
+     "name": "Headlamp",
+     "price": "$44.9",
+     "requestId": "<id>",
+     "stock": 0
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": 5,
+     "name": "Headlamp",
+     "price": "$44.9",
+     "requestId": "<id>",
+     "stock": 0
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/99"
+    },
+    "status": [
+     404,
+     404
+    ],
+    "changes": [],
+    "before": {
+     "error": "not_found"
+    },
+    "after": {
+     "error": "not_found"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/cart/u_1001"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 1,
+       "qty": 1,
+       "total": "$130.0"
+      },
+      {
+       "productId": 2,
+       "qty": 3,
+       "total": "$55.5"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$185.5",
+     "total": "$185.5"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 1,
+       "qty": 1,
+       "total": "$130.0"
+      },
+      {
+       "productId": 2,
+       "qty": 3,
+       "total": "$55.5"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$185.5",
+     "total": "$185.5"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/cart/u_1002"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 3,
+       "qty": 1,
+       "total": "$219.0"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$219.0",
+     "total": "$219.0"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 3,
+       "qty": 1,
+       "total": "$219.0"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$219.0",
+     "total": "$219.0"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/cart/u_1003"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "lines": [],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$0.0",
+     "total": "$0.0"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "lines": [],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$0.0",
+     "total": "$0.0"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/cart/u_1004"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 4,
+       "qty": 2,
+       "total": "$66.5"
+      },
+      {
+       "productId": 2,
+       "qty": 1,
+       "total": "$18.5"
+      },
+      {
+       "productId": 5,
+       "qty": 1,
+       "total": "$44.9"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$129.9",
+     "total": "$129.9"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 4,
+       "qty": 2,
+       "total": "$66.5"
+      },
+      {
+       "productId": 2,
+       "qty": 1,
+       "total": "$18.5"
+      },
+      {
+       "productId": 5,
+       "qty": 1,
+       "total": "$44.9"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$129.9",
+     "total": "$129.9"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/cart/u_9999"
+    },
+    "status": [
+     404,
+     404
+    ],
+    "changes": [],
+    "before": {
+     "error": "no_cart"
+    },
+    "after": {
+     "error": "no_cart"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/orders/o_501"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": "o_501",
+     "requestId": "<id>",
+     "status": "shipped",
+     "total": "$185.5"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": "o_501",
+     "requestId": "<id>",
+     "status": "shipped",
+     "total": "$185.5"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/orders/o_502"
+    },
+    "status": [
+     404,
+     404
+    ],
+    "changes": [],
+    "before": {
+     "error": "not_found"
+    },
+    "after": {
+     "error": "not_found"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/orders/o_501"
+    },
+    "status": [
+     401,
+     401
+    ],
+    "changes": [],
+    "before": {
+     "error": "unauthorized"
+    },
+    "after": {
+     "error": "unauthorized"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/health"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "ok": true
+    },
+    "after": {
+     "ok": true
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products?ref=newsletter&email=<redacted>"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "products": [
+      {
+       "id": 1,
+       "inStock": true,
+       "name": "Trail running shoes",
+       "price": "$130.0"
+      },
+      {
+       "id": 2,
+       "inStock": true,
+       "name": "Merino wool socks",
+       "price": "$18.5"
+      },
+      {
+       "id": 3,
+       "inStock": true,
+       "name": "Waterproof jacket",
+       "price": "$219.0"
+      },
+      {
+       "id": 4,
+       "inStock": true,
+       "name": "Insulated bottle",
+       "price": "$33.3"
+      },
+      {
+       "id": 5,
+       "inStock": false,
+       "name": "Headlamp",
+       "price": "$44.9"
+      }
+     ],
+     "requestId": "<id>"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/cart/u_1001"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 1,
+       "qty": 1,
+       "total": "$130.0"
+      },
+      {
+       "productId": 2,
+       "qty": 3,
+       "total": "$55.5"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$185.5",
+     "total": "$185.5"
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "lines": [
+      {
+       "productId": 1,
+       "qty": 1,
+       "total": "$130.0"
+      },
+      {
+       "productId": 2,
+       "qty": 3,
+       "total": "$55.5"
+      }
+     ],
+     "requestId": "<id>",
+     "shipping": "$0.0",
+     "subtotal": "$185.5",
+     "total": "$185.5"
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/products/2"
+    },
+    "status": [
+     200,
+     200
+    ],
+    "changes": [],
+    "before": {
+     "generatedAt": "<time>",
+     "id": 2,
+     "name": "Merino wool socks",
+     "price": "$18.5",
+     "requestId": "<id>",
+     "stock": 120
+    },
+    "after": {
+     "generatedAt": "<time>",
+     "id": 2,
+     "name": "Merino wool socks",
+     "price": "$18.5",
+     "requestId": "<id>",
+     "stock": 120
+    }
+   },
+   {
+    "request": {
+     "method": "GET",
+     "path": "/api/unknown"
+    },
+    "status": [
+     404,
+     404
+    ],
+    "changes": [],
+    "before": {
+     "error": "no_route"
+    },
+    "after": {
+     "error": "no_route"
+    }
+   }
+  ],
+  "redactions": {
+   "header user-agent": 22,
+   "header x-forwarded-for": 22,
+   "header x-user-email": 7,
+   "live auth token swapped for a test token": 2,
+   "query email": 1
+  },
+  "noise": [],
+  "endpointsSeen": [
+   "GET /api/products",
+   "GET /api/products/1",
+   "GET /api/products/2",
+   "GET /api/products/3",
+   "GET /api/products/4",
+   "GET /api/products/5",
+   "GET /api/products/99",
+   "GET /api/cart/u_1001",
+   "GET /api/cart/u_1002",
+   "GET /api/cart/u_1003",
+   "GET /api/cart/u_1004",
+   "GET /api/cart/u_9999",
+   "GET /api/orders/o_501",
+   "GET /api/orders/o_502",
+   "GET /api/health",
+   "GET /api/unknown"
+  ]
+ },
+ "ui": {
+  "total": 2,
+  "changed": 0,
+  "pages": [
+   {
+    "page": "#/products",
+    "changedPixels": 0,
+    "regions": [],
+    "base": "products.base.png",
+    "head": "products.head.png",
+    "diff": "products.diff.png"
+   },
+   {
+    "page": "#/cart",
+    "changedPixels": 0,
+    "regions": [],
+    "base": "cart.base.png",
+    "head": "cart.head.png",
+    "diff": "cart.diff.png"
+   }
+  ]
+ },
+ "blast": {
+  "changed": [
+   {
+    "id": "api/src/pricing.ts#findProduct",
+    "file": "api/src/pricing.ts",
+    "name": "findProduct",
+    "line": 7,
+    "isNew": false
+   },
+   {
+    "id": "api/src/pricing.ts#lineTotal",
+    "file": "api/src/pricing.ts",
+    "name": "lineTotal",
+    "line": 11,
+    "isNew": false
+   },
+   {
+    "id": "api/src/pricing.ts#cartTotal",
+    "file": "api/src/pricing.ts",
+    "name": "cartTotal",
+    "line": 16,
+    "isNew": false
+   }
+  ],
+  "edges": [
+   {
+    "from": "api/src/pricing.ts#lineTotal",
+    "to": "api/src/pricing.ts#findProduct"
+   },
+   {
+    "from": "api/src/pricing.ts#cartTotal",
+    "to": "api/src/pricing.ts#lineTotal"
+   },
+   {
+    "from": "api/src/handlers.ts#getCart",
+    "to": "api/src/pricing.ts#lineTotal"
+   },
+   {
+    "from": "web/src/CartPage.tsx#CartPage",
+    "to": "api/src/pricing.ts#lineTotal"
+   },
+   {
+    "from": "api/src/handlers.ts#getCart",
+    "to": "api/src/pricing.ts#cartTotal"
+   },
+   {
+    "from": "web/src/CartPage.tsx#CartPage",
+    "to": "api/src/pricing.ts#cartTotal"
+   },
+   {
+    "from": "api/src/server.ts#routes",
+    "to": "api/src/handlers.ts#getCart"
+   },
+   {
+    "from": "web/src/App.tsx#pages",
+    "to": "web/src/CartPage.tsx#CartPage"
+   },
+   {
+    "from": "api/src/server.ts#match",
+    "to": "api/src/server.ts#routes"
+   },
+   {
+    "from": "web/src/App.tsx#App",
+    "to": "web/src/App.tsx#pages"
+   }
+  ],
+  "callers": [
+   {
+    "id": "api/src/handlers.ts#getCart",
+    "file": "api/src/handlers.ts",
+    "name": "getCart",
+    "line": 20
+   },
+   {
+    "id": "web/src/CartPage.tsx#CartPage",
+    "file": "web/src/CartPage.tsx",
+    "name": "CartPage",
+    "line": 4
+   },
+   {
+    "id": "api/src/server.ts#routes",
+    "file": "api/src/server.ts",
+    "name": "routes",
+    "line": 5
+   },
+   {
+    "id": "web/src/App.tsx#pages",
+    "file": "web/src/App.tsx",
+    "name": "pages",
+    "line": 7
+   },
+   {
+    "id": "api/src/server.ts#match",
+    "file": "api/src/server.ts",
+    "name": "match",
+    "line": 13
+   },
+   {
+    "id": "web/src/App.tsx#App",
+    "file": "web/src/App.tsx",
+    "name": "App",
+    "line": 12
+   }
+  ],
+  "entryPoints": [
+   {
+    "kind": "api",
+    "name": "GET /api/cart/:userId",
+    "via": "lineTotal"
+   },
+   {
+    "kind": "page",
+    "name": "#/cart",
+    "via": "lineTotal"
+   }
+  ]
+ },
+ "split": {
+  "needed": false,
+  "reason": "32 lines, 1 concern: no split needed",
+  "parts": []
+ },
+ "notChecked": [],
+ "testedNames": [
+  "line total is price times quantity",
+  "unknown products cost nothing and do not throw",
+  "empty cart totals zero",
+  "cart total adds every line",
+  "free shipping from $50"
+ ]
+}

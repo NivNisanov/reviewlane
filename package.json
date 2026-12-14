@@ -1,0 +1,36 @@
+{
+  "name": "reviewlane",
+  "version": "1.0.0",
+  "description": "Shows what a pull request changes in behavior and sorts it into green, yellow or red review lanes",
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "demo": "tsx src/demo.ts",
+    "replay": "tsx src/replay/run.ts",
+    "render": "tsx src/report/render.ts"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.0",
+    "pngjs": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
+  },
+  "type": "module",
+  "private": true,
+  "license": "FSL-1.1-ALv2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NivNisanov/reviewlane"
+  }
+}

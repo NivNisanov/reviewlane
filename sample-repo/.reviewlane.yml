@@ -1,0 +1,18 @@
+# ReviewLane settings. Only repo admins can change this file (protect it with CODEOWNERS).
+rules:
+  protectedPaths: ["**/auth*.*", "**/auth/**", "**/payment*/**", "**/billing/**", ".github/workflows/**", ".reviewlane.yml"]
+  splitAboveLines: 400
+  greenMaxLines: 200
+api:
+  build: "api/src/server.ts"
+  traffic: "traffic/recorded.jsonl"
+  testToken: "Bearer tok_demo_1001"   # replaces live tokens found in recorded traffic
+  ignoreFields: ["uptimeMs"]
+web:
+  build: "web/src/App.tsx"
+  html: "web/index.html"
+  pages: ["#/products", "#/cart"]
+tests: "api/test/*.test.ts"
+lanes:
+  approveGreen: false   # green PRs pass the check; set true only if branch protection needs an approving review. ReviewLane never merges.
+  sampleGreenForHumanCheck: 0.1

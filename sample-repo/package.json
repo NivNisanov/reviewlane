@@ -1,0 +1,2 @@
+{ "name": "summit-outfitters", "private": true, "type": "module",
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }

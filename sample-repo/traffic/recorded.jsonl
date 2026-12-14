@@ -1,0 +1,22 @@
+{"method": "GET", "path": "/api/products", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products/1", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products/2", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products/3", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products/4", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products/5", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products/99", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/cart/u_1001", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "x-user-email": "dana.1001@example.com"}}
+{"method": "GET", "path": "/api/cart/u_1002", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "x-user-email": "dana.1002@example.com"}}
+{"method": "GET", "path": "/api/cart/u_1003", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "x-user-email": "dana.1003@example.com"}}
+{"method": "GET", "path": "/api/cart/u_1004", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "x-user-email": "dana.1004@example.com"}}
+{"method": "GET", "path": "/api/cart/u_9999", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "x-user-email": "dana.9999@example.com"}}
+{"method": "GET", "path": "/api/orders/o_501", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.live-session-8f2c1a", "x-user-email": "dana.1001@example.com"}}
+{"method": "GET", "path": "/api/orders/o_502", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.live-session-8f2c1a"}}
+{"method": "GET", "path": "/api/orders/o_501", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/health", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/products?ref=newsletter&email=noam@example.org", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/cart/u_1001", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7", "x-user-email": "dana.1001@example.com"}}
+{"method": "GET", "path": "/api/products/2", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}
+{"method": "GET", "path": "/api/unknown", "headers": {"user-agent": "Mozilla/5.0", "x-forwarded-for": "203.0.113.7"}}

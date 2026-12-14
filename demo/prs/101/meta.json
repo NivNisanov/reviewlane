@@ -1,0 +1,2 @@
+{ "number": 101, "title": "Extract product lookup in pricing and add cart tests", "author": "maya.r <maya@summit.test>", "authorType": "agent",
+  "body": "Pure refactor: pricing.ts looks products up through one helper and cartTotal uses reduce. Adds tests for lineTotal and unknown products. No behavior change intended." }

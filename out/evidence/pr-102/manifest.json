@@ -1,0 +1,15 @@
+{
+ "files": {
+  "cart.base.png": "efbca512b35007026ae01e9e433c56065ab35482a5dd1760518eabe3b09fc407",
+  "cart.diff.png": "9481844c0dce8c49982d108586caab5c174593eb0937da874cde589e8f79b614",
+  "cart.head.png": "dc2a1c98e0131ac682649d7cf9260c4a7d95f2ed5b198baad907b4d773adc8aa",
+  "evidence.json": "dd2f17af74f4a13ba4578588313caad2e2d111d270116e6ecaf302e6965cd665",
+  "products.base.png": "d7c537e5371b68c25ff412fa85420683663564c281af3ac8d654ed251ab0fc6c",
+  "products.diff.png": "8a734050146b19361d2a312991f348653f745f3059d95e303defc4880e050d1f",
+  "products.head.png": "2045532884f8d85370a7b7d0960dd0bc3f66e93d2f1e78879c4bce61f5926dc4"
+ },
+ "digest": "b302f8c7e7095602cf7816a547a4a44c9ba2c8fc1d8c02d41616cee2a679dd0b",
+ "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0n6Ad/57ZdmGhiwxi17W6sBm+Syz/7TxWC3TlWer/YU=\n-----END PUBLIC KEY-----\n",
+ "signature": "HgaIun3YEp9TWziaXuM9PeAhywKRKeKY9rhavyfP9wb/vy9Ve5pCPOw7T4JmOVCZYA5cwGW+7TfV+0ZP1c1lCQ==",
+ "signedAt": "2026-12-13T16:00:36.200Z"
+}

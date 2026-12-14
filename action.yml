@@ -1,0 +1,31 @@
+name: ReviewLane
+description: Shows what a pull request changes in behavior, maps its blast radius, and sorts it into a green, yellow or red review lane.
+inputs:
+  github-token:
+    description: Token used to post the check run, the lane label and (if the repo opts in) an approving review for green PRs.
+    required: true
+  model:
+    description: Path to a risk model trained on this repo's own history. Defaults to the bundled stand-in.
+    required: false
+  pr-number:
+    description: The PR to check when the workflow is not triggered by a pull_request event (for example a re-check after a push to main).
+    required: false
+  screens-branch:
+    description: Branch where the workflow publishes the screenshots (see the publish job in the example workflow). When set, the PR comment shows them.
+    required: false
+  out:
+    description: Where the sealed evidence bundle is written.
+    default: .reviewlane-out
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm ci --prefix "$GITHUB_ACTION_PATH" --omit=optional && npx --prefix "$GITHUB_ACTION_PATH" playwright install --with-deps chromium
+    - shell: bash
+      env:
+        INPUT_GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_PR_NUMBER: ${{ inputs.pr-number }}
+        INPUT_SCREENS_BRANCH: ${{ inputs.screens-branch }}
+      run: npx --prefix "$GITHUB_ACTION_PATH" tsx "$GITHUB_ACTION_PATH/src/github/action.ts"

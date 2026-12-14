@@ -1,0 +1,2 @@
+{ "number": 102, "title": "Show prices with two decimals and return the currency", "author": "omer.k <omer@summit.test>", "authorType": "person",
+  "body": "Prices showed as $129.9 instead of $129.99. formatPrice now always uses two decimals. Product responses also include currency: USD so the mobile app can stop hard-coding it." }

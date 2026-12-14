@@ -1,0 +1,2 @@
+{ "number": 103, "title": "Add discount codes at checkout and harden the token check", "author": "agent:claude <ci-agent@summit.test>", "authorType": "agent",
+  "body": "Adds discount codes (SUMMIT10 for 10% off, FREESHIP) to carts, a POST /api/cart/:userId/discount endpoint and a code field on the cart page. Also rewrites the token check to compare tokens in constant time and reject malformed headers." }
